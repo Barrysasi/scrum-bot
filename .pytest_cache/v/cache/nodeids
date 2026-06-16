@@ -1,0 +1,6 @@
+[
+  "backend/tests/test_ai_service.py::test_generate_sprint_chat_response_blocker_offline",
+  "backend/tests/test_ai_service.py::test_generate_sprint_chat_response_online_uses_genai_model",
+  "backend/tests/test_ai_service.py::test_generate_sprint_chat_response_status_offline",
+  "backend/tests/test_ai_service.py::test_summarize_standup_offline_includes_blockers"
+]
