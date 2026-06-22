@@ -8,13 +8,13 @@ from app.database import get_db
 from app.models.task import Task
 from app.models.blocker import Blocker
 from app.schemas.task import TaskCreate, TaskUpdate, TaskStatusUpdate, TaskResponse
-from app.api.auth import get_current_user
+from app.api.auth import get_demo_user
 from app.models.user import User
 
 router = APIRouter()
 
 @router.get("", response_model=List[TaskResponse])
-async def list_tasks(sprint_id: Optional[uuid.UUID] = None, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_current_user)):
+async def list_tasks(sprint_id: Optional[uuid.UUID] = None, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_demo_user)):
     query = select(Task)
     if sprint_id:
         query = query.where(Task.sprint_id == sprint_id)
@@ -22,7 +22,7 @@ async def list_tasks(sprint_id: Optional[uuid.UUID] = None, db: AsyncSession = D
     return result.scalars().all()
 
 @router.post("", response_model=TaskResponse, status_code=status.HTTP_201_CREATED)
-async def create_task(task_in: TaskCreate, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_current_user)):
+async def create_task(task_in: TaskCreate, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_demo_user)):
     new_task = Task(
         title=task_in.title,
         description=task_in.description,
@@ -39,7 +39,7 @@ async def create_task(task_in: TaskCreate, db: AsyncSession = Depends(get_db), c
     return new_task
 
 @router.put("/{task_id}", response_model=TaskResponse)
-async def update_task(task_id: uuid.UUID, task_in: TaskUpdate, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_current_user)):
+async def update_task(task_id: uuid.UUID, task_in: TaskUpdate, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_demo_user)):
     result = await db.execute(select(Task).where(Task.id == task_id))
     task = result.scalars().first()
     if not task:
@@ -78,7 +78,7 @@ async def update_task(task_id: uuid.UUID, task_in: TaskUpdate, db: AsyncSession 
     return task
 
 @router.delete("/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_task(task_id: uuid.UUID, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_current_user)):
+async def delete_task(task_id: uuid.UUID, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_demo_user)):
     result = await db.execute(select(Task).where(Task.id == task_id))
     task = result.scalars().first()
     if not task:

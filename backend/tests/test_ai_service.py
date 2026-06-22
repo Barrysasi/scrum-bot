@@ -10,10 +10,10 @@ class DummyResponse:
 
 
 class DummyModel:
-    def __init__(self, model_name: str):
+    def __init__(self, model_name: str, **kwargs):
         self.model_name = model_name
 
-    def generate_content(self, prompt: str):
+    def generate_content(self, prompt: str, **kwargs):
         return DummyResponse("dummy ai response")
 
 
@@ -27,7 +27,8 @@ def patch_genai(monkeypatch):
 @pytest.mark.asyncio
 async def test_generate_sprint_chat_response_status_offline():
     service = AIService()
-    service.enabled = False
+    service.gemini_enabled = False
+    service.openrouter_enabled = False
 
     query = "What is the current sprint status?"
     context = {
@@ -52,7 +53,8 @@ async def test_generate_sprint_chat_response_status_offline():
 @pytest.mark.asyncio
 async def test_generate_sprint_chat_response_blocker_offline():
     service = AIService()
-    service.enabled = False
+    service.gemini_enabled = False
+    service.openrouter_enabled = False
 
     query = "Do we have any blockers?"
     context = {
@@ -76,7 +78,8 @@ async def test_generate_sprint_chat_response_blocker_offline():
 @pytest.mark.asyncio
 async def test_summarize_standup_offline_includes_blockers():
     service = AIService()
-    service.enabled = False
+    service.gemini_enabled = False
+    service.openrouter_enabled = False
 
     summary = await service.summarize_standup(
         yesterday="Finished endpoint refactor.",
@@ -93,8 +96,8 @@ async def test_summarize_standup_offline_includes_blockers():
 @pytest.mark.asyncio
 async def test_generate_sprint_chat_response_online_uses_genai_model():
     service = AIService()
-    service.enabled = True
-    service.model_name = "gemini-1.5-pro"
+    service.gemini_enabled = True
+    service.gemini_model = "gemini-1.5-pro"
 
     query = "Summarize the current sprint focus"
     context = {

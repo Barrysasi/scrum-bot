@@ -17,7 +17,7 @@ else:
 
 engine = create_async_engine(
     db_url,
-    echo=settings.debug,
+    echo=settings.debug_enabled,
     **engine_kwargs
 )
 

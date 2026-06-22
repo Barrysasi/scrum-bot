@@ -1,18 +1,14 @@
 # backend/app/config.py
 
-# backend/app/config.py
-
 import os
-
 from pydantic_settings import BaseSettings
 from functools import lru_cache
-
 
 class Settings(BaseSettings):
     # ── App ──────────────────────────────────────────────────
     app_name: str = "Scrum Agentic Chatbot"
     app_env: str = "development"
-    debug: bool = True
+    debug: str = "true"
 
     # ── Security ─────────────────────────────────────────────
     secret_key: str = "change-me-in-production"
@@ -20,24 +16,20 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 1440  # 24 hours
 
     # ── Database ─────────────────────────────────────────────
-    database_url: str = os.getenv("DATABASE_URL")
+    database_url: str = "sqlite+aiosqlite:///./scrumbot.db"
     # ── Supabase (optional) ──────────────────────────────────
-    supabase_url: str =  os.getenv("SUPABASE_URL")
-    supabase_anon_key: str = os.getenv("SUPABASE_ANON_KEY")
-    supabase_service_key: str = os.getenv("SUPABASE_SERVICE_KEY")
+    supabase_url: str | None = None
+    supabase_anon_key: str | None = None
+    supabase_service_key: str | None = None
 
     # ── Primary AI: Google Gemini ────────────────────────────
-    gemini_api_key: str = os.getenv("GEMINI_API_KEY")
+    gemini_api_key: str | None = None
     gemini_model: str = "gemini-2.5-flash"
 
     # ── Fallback AI: OpenRouter ──────────────────────────────
-    # OpenRouter lets you access many models (GPT-4, Claude, Mistral)
-    # through one API key. We use it when Gemini fails or rate-limits.
-
-    OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
-    OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL")
-    OPENROUTER_BASE_URL = os.getenv("OPENROUTER_BASE_URL") 
-
+    openrouter_api_key: str | None = None
+    openrouter_model: str | None = None
+    openrouter_base_url: str | None = None
 
     # ── CORS ─────────────────────────────────────────────────
     allowed_origins: str = "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173,http://127.0.0.1:3000,http://localhost:8000,http://127.0.0.1:8000"
@@ -63,6 +55,12 @@ class Settings(BaseSettings):
         return bool(self.gemini_api_key)
 
     @property
+    def debug_enabled(self) -> bool:
+        """Normalize debug-like values from env vars into a real bool."""
+        value = str(self.debug).strip().lower()
+        return value in {"1", "true", "yes", "on", "debug"}
+
+    @property
     def openrouter_enabled(self) -> bool:
         """True if OpenRouter API key is configured."""
         return bool(self.openrouter_api_key)
@@ -73,7 +71,7 @@ class Settings(BaseSettings):
         return self.gemini_enabled or self.openrouter_enabled
 
     class Config:
-        env_file = ".env"
+        env_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
         env_file_encoding = "utf-8"
         extra = "ignore"  # ignore unknown .env variables
 

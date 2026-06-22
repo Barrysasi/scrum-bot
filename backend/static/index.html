@@ -573,6 +573,454 @@
             text-transform: uppercase;
             font-weight: 600;
         }
+
+        /* =============================================
+           SPRINT BOARD — Monday.com Style (ONLY THIS SECTION CHANGED)
+           ============================================= */
+
+        /* Page wrapper for the Sprint Board view */
+        #view-Sprints {
+            background: #F6F7FB;
+            border-radius: 0;
+            padding: 0;
+            margin: -32px;
+            min-height: calc(100vh - 70px);
+            display: none;
+            flex-direction: column;
+        }
+        #view-Sprints.active {
+            display: flex;
+        }
+
+        /* Board header bar */
+        .sb-header {
+            background: #ffffff;
+            border-bottom: 1px solid #E6E9EF;
+            padding: 0 28px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,.04);
+        }
+        .sb-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sb-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #323338;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1;
+        }
+        .sb-title-meta {
+            font-size: 0.8rem;
+            color: #676879;
+            margin-top: 3px;
+        }
+        .sb-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sb-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 13px;
+            border-radius: 6px;
+            border: 1px solid #E6E9EF;
+            background: #ffffff;
+            color: #323338;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 150ms, border-color 150ms;
+            white-space: nowrap;
+        }
+        .sb-action-btn:hover {
+            background: #F5F6F8;
+            border-color: #c5c7d4;
+        }
+        .sb-action-btn.primary {
+            background: #0073EA;
+            color: #fff;
+            border-color: #0073EA;
+            font-weight: 600;
+        }
+        .sb-action-btn.primary:hover {
+            background: #0060c0;
+            border-color: #0060c0;
+        }
+        .sb-sprint-select {
+            background: #ffffff;
+            color: #323338;
+            border: 1px solid #E6E9EF;
+            border-radius: 6px;
+            padding: 7px 12px;
+            outline: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .sb-sprint-select:focus { border-color: #0073EA; }
+
+        /* Toolbar row */
+        .sb-toolbar {
+            background: #ffffff;
+            border-bottom: 1px solid #E6E9EF;
+            padding: 0 28px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .sb-toolbar-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #676879;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 150ms, border-color 150ms, color 150ms;
+            white-space: nowrap;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .sb-toolbar-btn:hover {
+            background: #F5F6F8;
+            color: #323338;
+            border-color: #E6E9EF;
+        }
+        .sb-toolbar-btn.new-task {
+            background: #0073EA;
+            color: #ffffff;
+            border-color: #0073EA;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 6px rgba(0,115,234,.25);
+        }
+        .sb-toolbar-btn.new-task:hover {
+            background: #0060c0;
+            border-color: #0060c0;
+        }
+        .sb-toolbar-divider {
+            width: 1px;
+            height: 20px;
+            background: #E6E9EF;
+            margin: 0 4px;
+        }
+
+        /* Scrollable board content area */
+        .sb-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 28px 32px;
+            background: #F6F7FB;
+        }
+
+        /* Sprint group card */
+        .sb-group {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.08);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid #E6E9EF;
+            transition: box-shadow 200ms;
+        }
+        .sb-group:hover {
+            box-shadow: 0 6px 18px rgba(0,0,0,.11);
+        }
+
+        /* Colored left accent per group */
+        .sb-group.grp-todo   { border-left: 5px solid #0073EA; }
+        .sb-group.grp-inprogress { border-left: 5px solid #FDAB3D; }
+        .sb-group.grp-blocked { border-left: 5px solid #E2445C; }
+        .sb-group.grp-completed { border-left: 5px solid #00C875; }
+
+        /* Group header */
+        .sb-group-header {
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            height: 52px;
+            background: #ffffff;
+            border-bottom: 1px solid #E6E9EF;
+            cursor: pointer;
+            user-select: none;
+            gap: 10px;
+        }
+        .sb-group-header:hover { background: #F5F6F8; }
+        .sb-group-chevron {
+            display: inline-flex;
+            align-items: center;
+            color: #676879;
+            transition: transform 300ms;
+            flex-shrink: 0;
+        }
+        .sb-group.collapsed .sb-group-chevron { transform: rotate(-90deg); }
+        .sb-group.collapsed .sb-table-wrap { display: none; }
+        .sb-group-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .sb-group.grp-todo .sb-group-name       { color: #0073EA; }
+        .sb-group.grp-inprogress .sb-group-name  { color: #FDAB3D; }
+        .sb-group.grp-blocked .sb-group-name     { color: #E2445C; }
+        .sb-group.grp-completed .sb-group-name   { color: #00C875; }
+        .sb-group-count {
+            background: #F0F0F5;
+            color: #676879;
+            border-radius: 12px;
+            padding: 2px 9px;
+            font-size: 0.73rem;
+            font-weight: 600;
+            margin-left: 2px;
+        }
+
+        /* Table */
+        .sb-table-wrap { overflow-x: auto; }
+        .sb-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.83rem;
+            color: #323338;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .sb-table th {
+            padding: 8px 14px;
+            color: #676879;
+            font-weight: 600;
+            font-size: 0.75rem;
+            background: #ffffff;
+            border-bottom: 2px solid #E6E9EF;
+            border-right: 1px solid #E6E9EF;
+            white-space: nowrap;
+            letter-spacing: .3px;
+            text-transform: uppercase;
+        }
+        .sb-table th:last-child { border-right: none; }
+        .sb-table td {
+            padding: 0 14px;
+            height: 52px;
+            border-bottom: 1px solid #E6E9EF;
+            border-right: 1px solid #E6E9EF;
+            background: #ffffff;
+            vertical-align: middle;
+        }
+        .sb-table td:last-child { border-right: none; }
+        .sb-table tbody tr:hover td { background: #F5F6F8; transition: background 200ms; }
+        .sb-table tbody tr:last-child td { border-bottom: none; }
+
+        /* Checkbox column */
+        .sb-cb { width: 36px; text-align: center; }
+        .sb-checkbox {
+            width: 15px; height: 15px;
+            accent-color: #0073EA;
+            cursor: pointer;
+        }
+
+        /* Task name cell */
+        .sb-task-name {
+            font-weight: 500;
+            color: #323338;
+        }
+        .sb-task-name:hover { color: #0073EA; cursor: pointer; }
+
+        /* Owner avatar */
+        .sb-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 auto;
+            border: 2px solid #fff;
+            box-shadow: 0 1px 4px rgba(0,0,0,.15);
+            flex-shrink: 0;
+        }
+        .sb-avatar.assigned   { background: linear-gradient(135deg, #0073EA, #5c9fff); }
+        .sb-avatar.unassigned { background: #C4C4C4; color: #ffffff; }
+
+        /* Status pill */
+        .sb-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 14px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            border: none;
+            min-width: 120px;
+            transition: opacity 150ms, transform 150ms;
+            letter-spacing: .2px;
+        }
+        .sb-status:hover { opacity: 0.82; transform: scale(1.03); }
+        .sb-status.todo      { background: #C4C4C4; }
+        .sb-status.inprogress { background: #FDAB3D; }
+        .sb-status.blocked   { background: #E2445C; }
+        .sb-status.done      { background: #00C875; }
+
+        /* Due date cell */
+        .sb-due { color: #676879; font-size: 0.8rem; white-space: nowrap; }
+        .sb-due.overdue { color: #E2445C; font-weight: 600; }
+
+        /* Add row */
+        .sb-add-row td { background: #FAFBFC !important; }
+        .sb-add-row td:hover { background: #FAFBFC !important; }
+        .sb-add-input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            padding: 4px 0;
+            font-size: 0.83rem;
+            color: #676879;
+            outline: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .sb-add-input:focus { color: #323338; border-bottom: 2px solid #0073EA; }
+        .sb-add-plus { color: #c3c6d4; font-size: 1.1rem; text-align: center; }
+
+        /* Summary footer row */
+        .sb-summary-row td { background: #f8f9fb !important; border-top: 2px solid #E6E9EF; }
+        .sb-summary-row td:hover { background: #f8f9fb !important; }
+        .sb-progress-bar {
+            display: flex;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            width: 160px;
+            background: #E6E9EF;
+            margin: 0 auto;
+        }
+        .sb-progress-seg { height: 100%; transition: width 300ms; }
+        .sb-progress-seg.done      { background: #00C875; }
+        .sb-progress-seg.inprogress { background: #FDAB3D; }
+        .sb-progress-seg.stuck     { background: #E2445C; }
+        .sb-progress-seg.todo      { background: #C4C4C4; }
+        .sb-timeline-chip {
+            display: inline-flex;
+            align-items: center;
+            background: #323338;
+            color: #fff;
+            border-radius: 12px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Empty state */
+        .sb-empty {
+            text-align: center;
+            color: #676879;
+            padding: 36px 24px;
+            border: 1.5px dashed #C3C6D4;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            background: #fff;
+            margin-top: 8px;
+        }
+
+        /* Modal Backdrop & Premium styling (unchanged) */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(11, 15, 25, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-backdrop.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .premium-modal {
+            background: rgba(17, 24, 39, 0.95);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            color: #ffffff;
+        }
+        .modal-backdrop.show .premium-modal { transform: scale(1); }
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .modal-body { padding: 24px; }
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: rgba(15, 23, 42, 0.2);
+        }
+        .btn-modal-close { background: transparent; border: none; color: var(--text-muted); cursor: pointer; }
+        .btn-modal-close:hover { color: #fff; }
+
+        /* Keep these legacy classes for any other code that might reference them */
+        .monday-btn-danger {
+            background: #e2445c !important;
+            color: #fff !important;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .monday-btn-danger:hover { opacity: 0.9; }
+        .sprint-action-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #1c1f23;
+            border-radius: 6px;
+            width: 32px; height: 32px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .sprint-action-btn:hover { background: var(--primary-glow); border-color: var(--primary); color: var(--primary); }
+        .sprint-action-btn.btn-delete:hover { background: rgba(239,68,68,0.15); border-color: var(--danger); color: var(--danger); }
     </style>
 </head>
 <body>
@@ -667,78 +1115,70 @@
                 </div>
             </div>
 
-            <!-- VIEW: SPRINTS BOARD -->
+            <!-- VIEW: SPRINTS BOARD (Monday.com Style) -->
             <div id="view-Sprints" class="view-pane">
-                <div class="Sprints-container">
-                    <div class="Sprints-row" id="row-todo">
-                        <div class="row-header">
-                            <span class="row-title"><i data-lucide="circle" style="width: 14px; color: var(--text-muted);"></i> To Do</span>
-                            <span class="row-badge">2</span>
-                        </div>
-                        <div class="task-list">
-                            <div class="task-card" onclick="alert('Demo Mode: Click copilot to interact with tasks!')">
-                                <span class="task-priority priority-medium">Medium</span>
-                                <div class="task-title">Configure Jira Webhook</div>
-                                <div class="task-desc">Set up local bidirectional sync.</div>
-                                <div class="task-footer">
-                                    <span>Assignee: Unassigned</span>
-                                    <span class="task-sp">3 SP</span>
-                                </div>
-                            </div>
+
+                <!-- ── Board Header ── -->
+                <div class="sb-header">
+                    <div class="sb-header-left">
+                        <div>
+                            <div class="sb-title" id="sprint-title">Sprint Board</div>
+                            <div class="sb-title-meta" id="sprint-goal">Select a sprint to view tasks and progress.</div>
                         </div>
                     </div>
-                    <div class="Sprints-row" id="row-in-progress">
-                        <div class="row-header">
-                            <span class="row-title"><i data-lucide="play" style="width: 14px; color: var(--primary);"></i> In Progress</span>
-                            <span class="row-badge">1</span>
-                        </div>
-                        <div class="task-list">
-                            <div class="task-card">
-                                <span class="task-priority priority-high">High</span>
-                                <div class="task-title">Multi-agent Prompts</div>
-                                <div class="task-desc">Refine prompts for standup summarizer and blocker detection agent.</div>
-                                <div class="task-footer">
-                                    <span>Assignee: Scrum Master</span>
-                                    <span class="task-sp">5 SP</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="Sprints-row" id="row-done">
-                        <div class="row-header">
-                            <span class="row-title"><i data-lucide="check-circle" style="width: 14px; color: var(--secondary);"></i> Done</span>
-                            <span class="row-badge">1</span>
-                        </div>
-                        <div class="task-list">
-                            <div class="task-card">
-                                <span class="task-priority priority-low">Low</span>
-                                <div class="task-title">Database Models</div>
-                                <div class="task-desc">Initialize users, sprints, tasks, and standups PostgreSQL schema.</div>
-                                <div class="task-footer">
-                                    <span>Assignee: Developer</span>
-                                    <span class="task-sp">2 SP</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="Sprints-row" id="row-blocked">
-                        <div class="row-header">
-                            <span class="row-title" style="color: var(--danger);"><i data-lucide="x-circle" style="width: 14px; color: var(--danger);"></i> Blocked</span>
-                            <span class="row-badge">1</span>
-                        </div>
-                        <div class="task-list">
-                            <div class="task-card" style="border-color: rgba(239, 68, 68, 0.3);">
-                                <span class="task-priority priority-high" style="background: rgba(239,68,68,0.2);">Critical</span>
-                                <div class="task-title">Gemini API Key Setup</div>
-                                <div class="task-desc">API Key integration in production.</div>
-                                <div class="task-footer">
-                                    <span>Assignee: Admin</span>
-                                    <span class="task-sp">8 SP</span>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="sb-header-actions">
+                        <button class="sb-action-btn" title="AI Suggestions">
+                            <i data-lucide="sparkles" style="width:14px;"></i> AI Suggestions
+                        </button>
+                        <button class="sb-action-btn" title="Integrate">
+                            <i data-lucide="plug" style="width:14px;"></i> Integrate
+                        </button>
+                        <button class="sb-action-btn" title="Automate">
+                            <i data-lucide="zap" style="width:14px;"></i> Automate
+                        </button>
+                        <button class="sb-action-btn" title="Agents">
+                            <i data-lucide="bot" style="width:14px;"></i> Agents
+                        </button>
+                        <select id="sprint-select" class="sb-sprint-select"></select>
                     </div>
                 </div>
+
+                <!-- ── Toolbar ── -->
+                <div class="sb-toolbar">
+                    <button class="sb-toolbar-btn new-task" onclick="if(document.getElementById('sprint-select').value){const inp=document.querySelector('.sb-add-input');if(inp)inp.focus();}">
+                        <i data-lucide="plus" style="width:15px;"></i> New Task
+                    </button>
+                    <div class="sb-toolbar-divider"></div>
+                    <button class="sb-toolbar-btn">
+                        <i data-lucide="search" style="width:14px;"></i> Search
+                    </button>
+                    <button class="sb-toolbar-btn">
+                        <i data-lucide="user" style="width:14px;"></i> Person
+                    </button>
+                    <button class="sb-toolbar-btn">
+                        <i data-lucide="filter" style="width:14px;"></i> Filter
+                    </button>
+                    <button class="sb-toolbar-btn">
+                        <i data-lucide="arrow-up-down" style="width:14px;"></i> Sort
+                    </button>
+                    <button class="sb-toolbar-btn">
+                        <i data-lucide="eye-off" style="width:14px;"></i> Hide
+                    </button>
+                    <button class="sb-toolbar-btn">
+                        <i data-lucide="group" style="width:14px;"></i> Group by
+                    </button>
+                </div>
+
+                <!-- ── Board Content ── -->
+                <div class="sb-content">
+                    <div id="sprint-board">
+                        <!-- Sprint groups rendered dynamically -->
+                    </div>
+                    <div id="sprint-empty" class="sb-empty" style="display:none;">
+                        No sprint data available. Create a sprint or call <code>/api/sprints</code> to populate the board.
+                    </div>
+                </div>
+
             </div>
 
             <!-- VIEW: AI STANDUP -->
@@ -1008,6 +1448,320 @@
                 }, 1000);
             });
         }
+
+        async function fetchJson(url) {
+            const res = await fetch(url, {
+                headers: { 'Content-Type': 'application/json' }
+            });
+            if (!res.ok) {
+                const body = await res.text();
+                throw new Error(`Request failed (${res.status}): ${body}`);
+            }
+            return res.json();
+        }
+
+        // Cycle task status helper
+        async function cycleTaskStatus(taskId, currentStatus, sprintId) {
+            const statusMap = {
+                'todo': 'in_progress',
+                'in-progress': 'blocked',
+                'in_progress': 'blocked',
+                'blocked': 'done',
+                'done': 'todo'
+            };
+            const nextStatus = statusMap[currentStatus.toLowerCase()] || 'todo';
+            try {
+                await fetch(`${BACKEND_URL}/api/tasks/${taskId}`, {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ status: nextStatus })
+                });
+                await renderSprintTasks(sprintId);
+            } catch (err) {
+                console.error("Failed to cycle task status", err);
+            }
+        }
+
+        // Add inline task helper
+        async function addInlineTask(e, sprintId, status) {
+            if (e.key !== 'Enter') return;
+            const title = e.target.value.trim();
+            if (!title) return;
+            e.target.value = '';
+            try {
+                await fetch(`${BACKEND_URL}/api/tasks`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        title: title,
+                        status: status,
+                        sprint_id: sprintId,
+                        priority: 'medium',
+                        story_points: 1
+                    })
+                });
+                await renderSprintTasks(sprintId);
+            } catch (err) {
+                console.error("Failed to create inline task", err);
+            }
+        }
+
+        // Toggle group collapse helper (works for both old and new sb-group classes)
+        function toggleGroupCollapse(groupId) {
+            const groupEl = document.getElementById(groupId);
+            if (groupEl) {
+                groupEl.classList.toggle('collapsed');
+            }
+        }
+
+        function calculateTimeline(tasks) {
+            const dates = tasks
+                .map(t => t.due_date)
+                .filter(Boolean)
+                .map(d => new Date(d))
+                .filter(d => !isNaN(d.getTime()));
+            
+            if (dates.length === 0) return '—';
+            if (dates.length === 1) {
+                return dates[0].toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
+            }
+            dates.sort((a, b) => a - b);
+            const start = dates[0].toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
+            const end = dates[dates.length - 1].toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
+            return `${start} - ${end}`;
+        }
+
+        function setSprintHeader(sprint) {
+            const title = document.getElementById('sprint-title');
+            const goal = document.getElementById('sprint-goal');
+            title.innerHTML = `<i data-lucide="kanban" style="width: 20px; color: #0073ea; vertical-align: middle; margin-right: 8px;"></i> ${sprint.name || 'Sprint board'}`;
+            const dates = [sprint.start_date, sprint.end_date]
+                .filter(Boolean)
+                .map(formatSprintDate)
+                .join(' → ');
+            goal.innerText = sprint.goal
+                ? sprint.goal
+                : dates
+                    ? `Dates: ${dates}`
+                    : 'No sprint goal set yet.';
+        }
+
+        function formatSprintDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return isNaN(date.getTime()) ? dateString : date.toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
+        }
+
+        async function renderSprintTasks(sprintId) {
+            const container = document.getElementById('sprint-board');
+            if (!container) return;
+
+            let tasks = [];
+            try {
+                tasks = await fetchJson(`${BACKEND_URL}/api/tasks?sprint_id=${sprintId}`);
+            } catch (err) {
+                console.error('Error fetching tasks', err);
+                container.innerHTML = `<div style="color:red;padding:16px;">Failed to load tasks.</div>`;
+                return;
+            }
+
+            const groups = [
+                {
+                    id: 'sb-group-todo',
+                    name: 'To-Do',
+                    cls: 'grp-todo',
+                    statusKey: 'todo',
+                    tasks: tasks.filter(t => (t.status || 'todo').toLowerCase() === 'todo')
+                },
+                {
+                    id: 'sb-group-inprogress',
+                    name: 'In Progress',
+                    cls: 'grp-inprogress',
+                    statusKey: 'in_progress',
+                    tasks: tasks.filter(t => {
+                        const s = (t.status || '').toLowerCase();
+                        return s === 'in_progress' || s === 'in-progress' || s === 'progress';
+                    })
+                },
+                {
+                    id: 'sb-group-blocked',
+                    name: 'Stuck / Blocked',
+                    cls: 'grp-blocked',
+                    statusKey: 'blocked',
+                    tasks: tasks.filter(t => (t.status || '').toLowerCase() === 'blocked')
+                },
+                {
+                    id: 'sb-group-completed',
+                    name: 'Completed',
+                    cls: 'grp-completed',
+                    statusKey: 'done',
+                    tasks: tasks.filter(t => (t.status || '').toLowerCase() === 'done')
+                }
+            ];
+
+            container.innerHTML = groups.map(g => {
+                const total = g.tasks.length;
+                const doneCount    = g.tasks.filter(t => (t.status||'').toLowerCase() === 'done').length;
+                const workCount    = g.tasks.filter(t => { const s=(t.status||'').toLowerCase(); return s==='in_progress'||s==='in-progress'||s==='progress'; }).length;
+                const stuckCount   = g.tasks.filter(t => (t.status||'').toLowerCase() === 'blocked').length;
+                const todoCount    = total - doneCount - workCount - stuckCount;
+
+                const donePct  = total ? (doneCount  / total) * 100 : 0;
+                const workPct  = total ? (workCount  / total) * 100 : 0;
+                const stuckPct = total ? (stuckCount / total) * 100 : 0;
+                const todoPct  = total ? (todoCount  / total) * 100 : 0;
+
+                const timeline = calculateTimeline(g.tasks);
+
+                // Avatar color palette for variety
+                const avatarColors = ['#0073EA','#00C875','#FDAB3D','#784BD1','#E2445C','#0096FF','#037f4c'];
+
+                const rowsHtml = g.tasks.map((t, idx) => {
+                    const statusKey    = (t.status || 'todo').toLowerCase();
+                    const isProg       = statusKey === 'in_progress' || statusKey === 'in-progress' || statusKey === 'progress';
+                    const isBlocked    = statusKey === 'blocked';
+                    const isDone       = statusKey === 'done';
+                    const statusCls    = isDone ? 'done' : isBlocked ? 'blocked' : isProg ? 'inprogress' : 'todo';
+                    const statusLabel  = isDone ? 'Done' : isBlocked ? 'Stuck' : isProg ? 'Working on it' : 'To Do';
+
+                    const hasAssignee  = !!t.assignee_id;
+                    const initials     = hasAssignee ? 'SM' : '?';
+                    const avatarCls    = hasAssignee ? 'assigned' : 'unassigned';
+                    const avatarStyle  = hasAssignee ? `style="background:${avatarColors[idx % avatarColors.length]};"` : '';
+                    const dueStr       = t.due_date ? formatSprintDate(t.due_date) : '—';
+
+                    // Detect overdue
+                    let dueCls = '';
+                    if (t.due_date && !isDone) {
+                        const due = new Date(t.due_date);
+                        if (!isNaN(due) && due < new Date()) dueCls = 'overdue';
+                    }
+
+                    return `
+                    <tr>
+                        <td class="sb-cb">
+                            <input type="checkbox" class="sb-checkbox" ${isDone ? 'checked' : ''} disabled>
+                        </td>
+                        <td>
+                            <span class="sb-task-name">${t.title || 'Untitled'}</span>
+                        </td>
+                        <td style="width:80px; text-align:center;">
+                            <div class="sb-avatar ${avatarCls}" ${avatarStyle} title="${hasAssignee ? 'SM' : 'Unassigned'}">${initials}</div>
+                        </td>
+                        <td style="width:160px; text-align:center;">
+                            <button class="sb-status ${statusCls}" onclick="cycleTaskStatus('${t.id}','${t.status}','${sprintId}')">${statusLabel}</button>
+                        </td>
+                        <td style="width:120px; text-align:center;">
+                            <span class="sb-due ${dueCls}">${dueStr}</span>
+                        </td>
+                        <td style="width:40px; text-align:center;">
+                            <span style="color:#C4C4C4; font-size:1rem; cursor:pointer;">+</span>
+                        </td>
+                    </tr>`;
+                }).join('');
+
+                return `
+                <div class="sb-group ${g.cls}" id="${g.id}">
+                    <div class="sb-group-header" onclick="toggleGroupCollapse('${g.id}')">
+                        <span class="sb-group-chevron"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+                        <span class="sb-group-name">${g.name}</span>
+                        <span class="sb-group-count">${total}</span>
+                        <span style="flex:1;"></span>
+                    </div>
+                    <div class="sb-table-wrap">
+                        <table class="sb-table">
+                            <thead>
+                                <tr>
+                                    <th class="sb-cb"></th>
+                                    <th>Task</th>
+                                    <th style="width:80px; text-align:center;">Owner</th>
+                                    <th style="width:160px; text-align:center;">Status</th>
+                                    <th style="width:120px; text-align:center;">Due date <i data-lucide="info" style="width:11px;vertical-align:middle;opacity:.5;"></i></th>
+                                    <th style="width:40px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHtml}
+                                <tr class="sb-add-row">
+                                    <td class="sb-add-plus">+</td>
+                                    <td colspan="5">
+                                        <input type="text" class="sb-add-input" placeholder="+ Add task"
+                                            onkeypress="addInlineTask(event,'${sprintId}','${g.statusKey}')">
+                                    </td>
+                                </tr>
+                                <tr class="sb-summary-row">
+                                    <td class="sb-cb"></td>
+                                    <td style="font-size:0.78rem;color:#676879;font-weight:600;">Summary</td>
+                                    <td></td>
+                                    <td style="text-align:center;">
+                                        ${total ? `
+                                        <div class="sb-progress-bar" title="Done:${doneCount} Working:${workCount} Stuck:${stuckCount} Todo:${todoCount}">
+                                            ${doneCount  ? `<div class="sb-progress-seg done"       style="width:${donePct}%"></div>`  : ''}
+                                            ${workCount  ? `<div class="sb-progress-seg inprogress"  style="width:${workPct}%"></div>`  : ''}
+                                            ${stuckCount ? `<div class="sb-progress-seg stuck"      style="width:${stuckPct}%"></div>` : ''}
+                                            ${todoCount  ? `<div class="sb-progress-seg todo"        style="width:${todoPct}%"></div>`  : ''}
+                                        </div>` : '<span style="color:#C4C4C4;">—</span>'}
+                                    </td>
+                                    <td style="text-align:center;">
+                                        <span class="sb-timeline-chip">${timeline}</span>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        async function loadSprintBoard() {
+            try {
+                const sprints = await fetchJson(`${BACKEND_URL}/api/sprints`);
+                const select = document.getElementById('sprint-select');
+                const empty = document.getElementById('sprint-empty');
+
+                if (!sprints || sprints.length === 0) {
+                    document.getElementById('sprint-title').innerText = 'No sprints available';
+                    document.getElementById('sprint-goal').innerText = 'Use /api/sprints to create a sprint before viewing the board.';
+                    empty.style.display = 'block';
+                    return;
+                }
+
+                empty.style.display = 'none';
+                select.innerHTML = '';
+                sprints.forEach((sprint, index) => {
+                    const option = document.createElement('option');
+                    option.value = sprint.id;
+                    option.text = `${sprint.name || `Sprint ${index + 1}`} (${sprint.status || 'planning'})`;
+                    select.appendChild(option);
+                });
+
+                const activeSprint = sprints.find(s => s.status === 'active') || sprints[0];
+                select.value = activeSprint.id;
+                setSprintHeader(activeSprint);
+                await renderSprintTasks(activeSprint.id);
+
+                select.addEventListener('change', async () => {
+                    const selectedId = select.value;
+                    const selectedSprint = sprints.find(s => s.id === selectedId);
+                    if (selectedSprint) {
+                        setSprintHeader(selectedSprint);
+                        await renderSprintTasks(selectedSprint.id);
+                    }
+                });
+            } catch (err) {
+                console.error('Unable to load sprint board', err);
+                document.getElementById('sprint-title').innerText = 'Sprint board unavailable';
+                document.getElementById('sprint-goal').innerText = 'Check backend access and ensure /api/sprints is reachable.';
+                document.getElementById('sprint-empty').style.display = 'block';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSprintBoard();
+        });
     </script>
 </body>
 </html>
